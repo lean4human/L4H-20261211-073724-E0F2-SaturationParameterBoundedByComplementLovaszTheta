@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073724-E0F2-SaturationParameterBoundedByComplementLovaszTheta",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$, and write $\\overline G$ for its complement. For real $k\\in[1,n]$, define the Narasimhan–Manber parameter by\n$$\n\\vartheta_k(G)=\\max\\left\\{\\sum_{i,j\\in V}X_{ij}:\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}(X)=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\}.\n$$\nThe saturation parameter is $\\mu(G)=\\min\\{k\\in[1,n]:\\vartheta_k(G)=n\\}$. Equivalently, the paper gives\n$$\n\\mu(G)=\\min\\left\\{\\operatorname{tr}(X):\\ 0\\preceq X\\preceq I,\\ X_{ij}=0\\text{ for }ij\\in E,\\ \\sum_{i,j\\in V}X_{ij}=n\\right\\}.\n$$\nFor any graph $H$ on $V$, its Lovász theta number is\n$$\n\\vartheta(H)=\\max\\left\\{\\sum_{i,j\\in V}Y_{ij}:\\ Y\\succeq 0,\\ \\operatorname{tr}(Y)=1,\\ Y_{ij}=0\\text{ for }ij\\in E(H)\\right\\}.\n$$\nIs it true that\n$$\n\\mu(G)\\le \\vartheta(\\overline G)\n$$\nfor every such graph $G$?",
+          "title": "Is the saturation parameter bounded above by the Lovász theta number of the complement?",
+          "value": "The conjecture asks whether the theta number of the complement always gives an upper bound on the first real parameter at which the Narasimhan–Manber relaxation reaches the number of vertices."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是任意有限简单图，其中 $n=|V|\\ge 1$，记其补图为 $\\overline G$。对任意实数 $k\\in[1,n]$，定义 Narasimhan–Manber 参数\n$$\n\\vartheta_k(G)=\\max\\left\\{\\sum_{i,j\\in V}X_{ij}:\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}(X)=k,\\ X_{ij}=0\\ \\text{当 }ij\\in E\\right\\}.\n$$\n饱和参数定义为 $\\mu(G)=\\min\\{k\\in[1,n]:\\vartheta_k(G)=n\\}$。原文给出等价表述\n$$\n\\mu(G)=\\min\\left\\{\\operatorname{tr}(X):\\ 0\\preceq X\\preceq I,\\ X_{ij}=0\\ \\text{当 }ij\\in E,\\ \\sum_{i,j\\in V}X_{ij}=n\\right\\}.\n$$\n对顶点集为 $V$ 的图 $H$，其 Lovász theta 数定义为\n$$\n\\vartheta(H)=\\max\\left\\{\\sum_{i,j\\in V}Y_{ij}:\\ Y\\succeq 0,\\ \\operatorname{tr}(Y)=1,\\ Y_{ij}=0\\ \\text{当 }ij\\in E(H)\\right\\}.\n$$\n是否对每个这样的图 $G$ 都有\n$$\n\\mu(G)\\le \\vartheta(\\overline G)\\,?\n$$",
+          "title": "饱和参数是否以补图的 Lovász theta 数为上界？",
+          "value": "该猜想询问补图的 Lovász theta 数能否统一控制 Narasimhan–Manber 松弛首次达到顶点数时的实数参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel K. Carli Silva",
+          "Gabriel Coutinho",
+          "Thiago Oliveira",
+          "Levent Tunçel"
+        ],
+        "locator": "Section Seven, Open Questions, item three, page seventeen. The conjecture is also stated in Section Two, subsection Two, page eight.",
+        "path": "README.md",
+        "prior_credit": "Carli Silva, Coutinho, Oliveira, and Tunçel state the conjecture. They credit Pedro Cipriano with computations suggesting that the inequality can be strict. The two parameters use the theta number introduced by László Lovász and its extension by G. Narasimhan and R. Manber.",
+        "revision": "2b2e17d3df01684d36c8fb7df88c61f801ce0660",
+        "sha256": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0"
+      },
+      "state": "preparing",
+      "target_digest": "517cdbcfbb0dd89397d2c8c929a7638f34e34ffacbc559e5b3cf66cc5973ad37"
+    }
+  }
 }
