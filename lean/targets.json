@@ -24,6 +24,30 @@
           "value": "该猜想询问补图的 Lovász theta 数能否统一控制 Narasimhan–Manber 松弛首次达到顶点数时的实数参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source real interval and trace one program naturally require at least one vertex. At one vertex both programs give one. Complete and edgeless graphs are included. Complement adjacency excludes the diagonal and imposes no zero condition on original edges.",
+        "correspondence": {
+          "conclusion": "The infimum of the saturation traces is at most the supremum of the theta objectives for the complement. These extrema are attained. The comparison is an upper bound on saturation and permits equality.",
+          "correspondence": "A bijection to the canonical finite index type preserves adjacency, the complement, symmetry, semidefiniteness, trace and entry sums. The matrix order is unpacked into two positivity predicates. The graph Schur product constraints are encoded as entrywise edge implications. The real objective sets capture the two paper optima.",
+          "definitions": "The paper uses real symmetric matrices. Equations Five and Thirteen define the real first saturation threshold. Equation Fourteen gives its equivalent minimum trace program. Equation Six gives ordinary Lovász theta. The entry sum equals the trace inner product with the all ones matrix.",
+          "hypotheses": "The positive natural vertex count and arbitrary simple graph describe all nonempty finite simple undirected graphs up to relabeling. The left program requires positive semidefiniteness of the matrix and of the identity minus the matrix, zeros on graph edges, and the entry sum equal to the vertex count. The right program requires positive semidefiniteness, trace one, and zeros on complement edges.",
+          "reviewer": "site-review-sgxPazMG6-EwJNptXgDfUl532fF3VVlTOGczJFc6eIA",
+          "scope": "The open assertion is exactly item three. The two locations in the preprint express the same conjecture. Item four asks separately about representation set convexity and a closed convex lower hull description. Corollary Seven proves equality for a special class, and the displayed three vertex example shows that the inequality can be strict.",
+          "source_statement": "In Section Seven, item three, on page seventeen of version one, the four authors ask whether the saturation parameter is bounded above by the theta number of the complement for every graph. Section Two, subsection Two, page eight, explicitly conjectures the same bound."
+        },
+        "dependencies": "The target imports Mathlib for finite graphs, real matrices, positive semidefiniteness, trace, finite sums and real order extrema. The source identification uses Equations Five, Six, Thirteen and Fourteen. The separate fixed convexity refutation supplies no premise for this conjecture.",
+        "domains": "Every positive natural vertex count and every simple graph on the canonical finite index set are quantified. Both feasible matrices and both sets of objective values are real. Saturation is the continuous threshold, whose ceiling gives the integer threshold discussed in the source.",
+        "evidence": {
+          "audit_sha256": "55d1a6047a90a4df3d356bb45756711e9988417c5985f1372477793ec838b18e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2f1ab8a5fac2c2f894f4e92c7ef44e67c29d5a2a483c4b5fcf9aabfd7e1c1ef"
+        },
+        "nonvacuity": "The identity is feasible in the saturation program and the identity divided by the positive vertex count is feasible in the complement program. Each feasible set is closed and bounded in a finite dimensional real space. The left spectrum lies between zero and one. On the right all eigenvalues are nonnegative and sum to one. Thus the continuous objectives attain their extrema.",
+        "preparer": "site-publication-2b2e17d3df01684d36c8fb7df88c61f801ce0660",
+        "reviewer": "site-review-sgxPazMG6-EwJNptXgDfUl532fF3VVlTOGczJFc6eIA",
+        "source_sha256": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0",
+        "target_digest": "517cdbcfbb0dd89397d2c8c929a7638f34e34ffacbc559e5b3cf66cc5973ad37"
+      },
       "source": {
         "authors": [
           "Marcel K. Carli Silva",
@@ -37,7 +61,7 @@
         "revision": "2b2e17d3df01684d36c8fb7df88c61f801ce0660",
         "sha256": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "517cdbcfbb0dd89397d2c8c929a7638f34e34ffacbc559e5b3cf66cc5973ad37"
     }
   }

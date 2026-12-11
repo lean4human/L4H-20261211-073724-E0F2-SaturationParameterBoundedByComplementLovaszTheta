@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$, and write $\\overline G$ for its complement. For real $k\\in[1,n]$, define the Narasimhan–Manber parameter by",
+      "id": "finite-graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n → ∀ (G : SimpleGraph (Fin n)),\n    let sumEntries : Matrix (Fin n) (Fin n) ℝ → ℝ :=\n      fun X => Finset.univ.sum fun i => Finset.univ.sum fun j => X i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$, and write $\\overline G$ for its complement. For real $k\\in[1,n]$, define the Narasimhan–Manber parameter by\n$$\n\\vartheta_k(G)=\\max\\left\\{\\sum_{i,j\\in V}X_{ij}:\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}(X)=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\}.\n$$\nThe saturation parameter is $\\mu(G)=\\min\\{k\\in[1,n]:\\vartheta_k(G)=n\\}$. Equivalently, the paper gives\n$$\n\\mu(G)=\\min\\left\\{\\operatorname{tr}(X):\\ 0\\preceq X\\preceq I,\\ X_{ij}=0\\text{ for }ij\\in E,\\ \\sum_{i,j\\in V}X_{ij}=n\\right\\}.\n$$",
+      "id": "real-saturation",
+      "lean_fragment": "    let sumEntries : Matrix (Fin n) (Fin n) ℝ → ℝ :=\n      fun X => Finset.univ.sum fun i => Finset.univ.sum fun j => X i j\n    let saturationTraces : Set ℝ :=\n      {t | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n        X.PosSemidef ∧\n        ((1 : Matrix (Fin n) (Fin n) ℝ) - X).PosSemidef ∧\n        (∀ i j, G.Adj i j → X i j = 0) ∧\n        sumEntries X = (n : ℝ) ∧ Matrix.trace X = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any graph $H$ on $V$, its Lovász theta number is\n$$\n\\vartheta(H)=\\max\\left\\{\\sum_{i,j\\in V}Y_{ij}:\\ Y\\succeq 0,\\ \\operatorname{tr}(Y)=1,\\ Y_{ij}=0\\text{ for }ij\\in E(H)\\right\\}.\n$$",
+      "id": "complement-theta",
+      "lean_fragment": "    let complementThetaObjectives : Set ℝ :=\n      {t | ∃ Y : Matrix (Fin n) (Fin n) ℝ,\n        Y.PosSemidef ∧ Matrix.trace Y = 1 ∧\n        (∀ i j, (Gᶜ).Adj i j → Y i j = 0) ∧ sumEntries Y = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that\n$$\n\\mu(G)\\le \\vartheta(\\overline G)\n$$\nfor every such graph $G$?",
+      "id": "universal-upper-bound",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n → ∀ (G : SimpleGraph (Fin n)),\n    let sumEntries : Matrix (Fin n) (Fin n) ℝ → ℝ :=\n      fun X => Finset.univ.sum fun i => Finset.univ.sum fun j => X i j\n    let saturationTraces : Set ℝ :=\n      {t | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n        X.PosSemidef ∧\n        ((1 : Matrix (Fin n) (Fin n) ℝ) - X).PosSemidef ∧\n        (∀ i j, G.Adj i j → X i j = 0) ∧\n        sumEntries X = (n : ℝ) ∧ Matrix.trace X = t}\n    let complementThetaObjectives : Set ℝ :=\n      {t | ∃ Y : Matrix (Fin n) (Fin n) ℝ,\n        Y.PosSemidef ∧ Matrix.trace Y = 1 ∧\n        (∀ i j, (Gᶜ).Adj i j → Y i j = 0) ∧ sumEntries Y = t}\n    sInf saturationTraces ≤ sSup complementThetaObjectives",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b2e17d3df01684d36c8fb7df88c61f801ce0660",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares two semidefinite optimum values for every nonempty finite simple graph. The first program minimizes the trace of a feasible matrix that attains the vertex count, and the second maximizes the entry sum of a trace one matrix for the complement.",
+      "credit": "Marcel K. Carli Silva, Gabriel Coutinho, Thiago Oliveira, and Levent Tunçel state the conjecture in their September 2026 preprint. They credit Pedro Cipriano with computations suggesting that the bound can be strict. The parameters use the theta number of László Lovász and the extension of G. Narasimhan and R. Manber.",
+      "motivation": "The saturation threshold records the first real parameter at which the Narasimhan–Manber relaxation reaches the number of vertices. The authors ask whether the Lovász theta number of the complement is always an upper bound for this threshold.",
+      "statement": "Let $G=(V,E)$ be a finite simple graph with $n=|V|\\ge 1$, and write $\\overline G$ for its complement. For real $k\\in[1,n]$, define the Narasimhan–Manber parameter by\n$$\n\\vartheta_k(G)=\\max\\left\\{\\sum_{i,j\\in V}X_{ij}:\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}(X)=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\}.\n$$\nThe saturation parameter is $\\mu(G)=\\min\\{k\\in[1,n]:\\vartheta_k(G)=n\\}$. Equivalently, the paper gives\n$$\n\\mu(G)=\\min\\left\\{\\operatorname{tr}(X):\\ 0\\preceq X\\preceq I,\\ X_{ij}=0\\text{ for }ij\\in E,\\ \\sum_{i,j\\in V}X_{ij}=n\\right\\}.\n$$\nFor any graph $H$ on $V$, its Lovász theta number is\n$$\n\\vartheta(H)=\\max\\left\\{\\sum_{i,j\\in V}Y_{ij}:\\ Y\\succeq 0,\\ \\operatorname{tr}(Y)=1,\\ Y_{ij}=0\\text{ for }ij\\in E(H)\\right\\}.\n$$\nIs it true that\n$$\n\\mu(G)\\le \\vartheta(\\overline G)\n$$\nfor every such graph $G$?",
+      "title": "Is the saturation parameter bounded above by the Lovász theta number of the complement?"
+    },
+    "zh": {
+      "contribution": "形式化命题对每个非空有限简单图比较两个半定规划的最优值。左侧在目标值达到顶点数的可行矩阵中求最小迹，右侧对补图中迹为一的可行矩阵求最大元素总和。",
+      "credit": "Marcel K. Carli Silva、Gabriel Coutinho、Thiago Oliveira 和 Levent Tunçel 在二〇二六年九月的预印本中提出这一猜想。作者将提示上界可以严格成立的计算归于 Pedro Cipriano。两个参数基于 László Lovász 的 theta 数及 G. Narasimhan 与 R. Manber 的推广。",
+      "motivation": "饱和阈值是 Narasimhan–Manber 松弛首次达到顶点数时的实参数。作者询问补图的 Lovász theta 数能否为每个图的这一阈值提供上界。",
+      "statement": "设 $G=(V,E)$ 是任意有限简单图，其中 $n=|V|\\ge 1$，记其补图为 $\\overline G$。对任意实数 $k\\in[1,n]$，定义 Narasimhan–Manber 参数\n$$\n\\vartheta_k(G)=\\max\\left\\{\\sum_{i,j\\in V}X_{ij}:\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}(X)=k,\\ X_{ij}=0\\ \\text{当 }ij\\in E\\right\\}.\n$$\n饱和参数定义为 $\\mu(G)=\\min\\{k\\in[1,n]:\\vartheta_k(G)=n\\}$。原文给出等价表述\n$$\n\\mu(G)=\\min\\left\\{\\operatorname{tr}(X):\\ 0\\preceq X\\preceq I,\\ X_{ij}=0\\ \\text{当 }ij\\in E,\\ \\sum_{i,j\\in V}X_{ij}=n\\right\\}.\n$$\n对顶点集为 $V$ 的图 $H$，其 Lovász theta 数定义为\n$$\n\\vartheta(H)=\\max\\left\\{\\sum_{i,j\\in V}Y_{ij}:\\ Y\\succeq 0,\\ \\operatorname{tr}(Y)=1,\\ Y_{ij}=0\\ \\text{当 }ij\\in E(H)\\right\\}.\n$$\n是否对每个这样的图 $G$ 都有\n$$\n\\mu(G)\\le \\vartheta(\\overline G)\\,?\n$$",
+      "title": "饱和参数是否以补图的 Lovász theta 数为上界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073724-E0F2-SaturationParameterBoundedByComplementLovaszTheta",
+  "review_scope": {
+    "boundary_cases": "The source real interval and trace one program naturally require at least one vertex. At one vertex both programs give one. Complete and edgeless graphs are included. Complement adjacency excludes the diagonal and imposes no zero condition on original edges.",
+    "correspondence": {
+      "conclusion": "The infimum of the saturation traces is at most the supremum of the theta objectives for the complement. These extrema are attained. The comparison is an upper bound on saturation and permits equality.",
+      "correspondence": "A bijection to the canonical finite index type preserves adjacency, the complement, symmetry, semidefiniteness, trace and entry sums. The matrix order is unpacked into two positivity predicates. The graph Schur product constraints are encoded as entrywise edge implications. The real objective sets capture the two paper optima.",
+      "definitions": "The paper uses real symmetric matrices. Equations Five and Thirteen define the real first saturation threshold. Equation Fourteen gives its equivalent minimum trace program. Equation Six gives ordinary Lovász theta. The entry sum equals the trace inner product with the all ones matrix.",
+      "hypotheses": "The positive natural vertex count and arbitrary simple graph describe all nonempty finite simple undirected graphs up to relabeling. The left program requires positive semidefiniteness of the matrix and of the identity minus the matrix, zeros on graph edges, and the entry sum equal to the vertex count. The right program requires positive semidefiniteness, trace one, and zeros on complement edges.",
+      "reviewer": "site-review-sgxPazMG6-EwJNptXgDfUl532fF3VVlTOGczJFc6eIA",
+      "scope": "The open assertion is exactly item three. The two locations in the preprint express the same conjecture. Item four asks separately about representation set convexity and a closed convex lower hull description. Corollary Seven proves equality for a special class, and the displayed three vertex example shows that the inequality can be strict.",
+      "source_statement": "In Section Seven, item three, on page seventeen of version one, the four authors ask whether the saturation parameter is bounded above by the theta number of the complement for every graph. Section Two, subsection Two, page eight, explicitly conjectures the same bound."
+    },
+    "dependencies": "The target imports Mathlib for finite graphs, real matrices, positive semidefiniteness, trace, finite sums and real order extrema. The source identification uses Equations Five, Six, Thirteen and Fourteen. The separate fixed convexity refutation supplies no premise for this conjecture.",
+    "domains": "Every positive natural vertex count and every simple graph on the canonical finite index set are quantified. Both feasible matrices and both sets of objective values are real. Saturation is the continuous threshold, whose ceiling gives the integer threshold discussed in the source.",
+    "nonvacuity": "The identity is feasible in the saturation program and the identity divided by the positive vertex count is feasible in the complement program. Each feasible set is closed and bounded in a finite dimensional real space. The left spectrum lies between zero and one. On the right all eigenvalues are nonnegative and sum to one. Thus the continuous objectives attain their extrema.",
+    "preparer": "site-publication-2b2e17d3df01684d36c8fb7df88c61f801ce0660",
+    "reviewer": "site-review-sgxPazMG6-EwJNptXgDfUl532fF3VVlTOGczJFc6eIA",
+    "source_sha256": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0",
+    "target_digest": "517cdbcfbb0dd89397d2c8c929a7638f34e34ffacbc559e5b3cf66cc5973ad37"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Carli Silva",
+      "Gabriel Coutinho",
+      "Thiago Oliveira",
+      "Levent Tunçel"
+    ],
+    "locator": "Section Seven, Open Questions, item three, page seventeen. The conjecture is also stated in Section Two, subsection Two, page eight.",
+    "path": "README.md",
+    "prior_credit": "Carli Silva, Coutinho, Oliveira, and Tunçel state the conjecture. They credit Pedro Cipriano with computations suggesting that the inequality can be strict. The two parameters use the theta number introduced by László Lovász and its extension by G. Narasimhan and R. Manber.",
+    "revision": "2b2e17d3df01684d36c8fb7df88c61f801ce0660",
+    "sha256": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0"
+  },
+  "source_digest": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0",
+  "sources": {
+    "README.md": {
+      "sha256": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (G : SimpleGraph (Fin n)),\n    let sumEntries : Matrix (Fin n) (Fin n) ℝ → ℝ :=\n      fun X => Finset.univ.sum fun i => Finset.univ.sum fun j => X i j\n    let saturationTraces : Set ℝ :=\n      {t | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n        X.PosSemidef ∧\n        ((1 : Matrix (Fin n) (Fin n) ℝ) - X).PosSemidef ∧\n        (∀ i j, G.Adj i j → X i j = 0) ∧\n        sumEntries X = (n : ℝ) ∧ Matrix.trace X = t}\n    let complementThetaObjectives : Set ℝ :=\n      {t | ∃ Y : Matrix (Fin n) (Fin n) ℝ,\n        Y.PosSemidef ∧ Matrix.trace Y = 1 ∧\n        (∀ i j, (Gᶜ).Adj i j → Y i j = 0) ∧ sumEntries Y = t}\n    sInf saturationTraces ≤ sSup complementThetaObjectives\n",
+    "state": "preparing",
+    "target_digest": "517cdbcfbb0dd89397d2c8c929a7638f34e34ffacbc559e5b3cf66cc5973ad37"
+  },
+  "target_id": "proposition"
+}
