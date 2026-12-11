@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one is included. The graph can have any edge set allowed by symmetry and looplessness.",
+      "clause": "finite-graph-domain",
+      "conclusion": "Every nonempty finite simple undirected graph is represented after choosing a vertex bijection, which preserves the objective values.",
+      "definitions": "The edge set is represented by simple graph adjacency. The matrix indices range over the same canonical finite vertex set in both programs.",
+      "dependencies": "Finite indexing and simple graph adjacency implement the graph domain. Relabeling preserves adjacency in both the graph and its complement.",
+      "hypotheses": "The cardinality guard requires at least one vertex, in keeping with the real interval from one to the vertex count and the trace one program.",
+      "nonvacuity": "There is a simple graph with no edges at every permitted size, and the canonical single vertex graph already instantiates the universal statement.",
+      "quantifiers": "The source quantifies every graph in its finite matrix setting. The target quantifies every positive natural size and every simple graph on that vertex set.",
+      "scope_and_credit": "This domain is the setting of the four authors in the notation section and in open question three. Arbitrary simple graphs are in scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the right endpoint of the parameter interval the identity attains saturation. The threshold can also occur at the left endpoint, including for the single vertex graph.",
+      "clause": "real-saturation",
+      "conclusion": "The infimum of the feasible traces gives the paper minimum because it is attained. The target retains the real threshold, whose ceiling is the separate integer quantity.",
+      "definitions": "The objective is the trace. The all ones inner product is the double sum over all ordered vertex pairs. Equation Fourteen identifies its minimum trace with the first saturation threshold.",
+      "dependencies": "The equivalence of the real threshold and the trace program is recorded in Equations Thirteen and Fourteen following Equation Five. Mathlib provides matrix trace and the finite ordered double sum.",
+      "hypotheses": "The order bound is encoded by positivity of the matrix and of the identity minus the matrix. Entries vanish on original graph edges and the entry sum equals the vertex count.",
+      "nonvacuity": "The identity has the required entry sum and satisfies the spectral and edge conditions. The symmetric semidefinite contractions form a closed bounded set, and the constraints are closed and the trace continuous.",
+      "quantifiers": "The narrative definition uses every real parameter in the closed interval from one to the vertex count. The equivalent program quantifies an arbitrary real matrix for each feasible trace value.",
+      "scope_and_credit": "The paper credits Narasimhan and Manber for the generalized theta parameter. The four authors use its real extension for the saturation comparison in this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one vertex the trace fixes the single entry to one. The complement of a simple graph has no loops.",
+      "clause": "complement-theta",
+      "conclusion": "The supremum of feasible entry sums equals the attained Lovász theta value of the complement, using the source objective with all ordered pairs.",
+      "definitions": "Equation Six takes the maximum entry sum of a positive semidefinite real symmetric matrix of trace one, with zeros on edges of the input graph.",
+      "dependencies": "Equation Six provides standard Lovász theta, and Mathlib supplies graph complementation and real matrix positivity. The finite sum realizes the all ones objective.",
+      "hypotheses": "For the complement program the zero constraints apply exactly to distinct nonadjacent pairs of the original graph. The exact trace and the positive semidefinite condition are both present.",
+      "nonvacuity": "The identity divided by the positive vertex count is a feasible matrix. The eigenvalues are nonnegative and sum to one, so the closed feasible set is bounded and its continuous objective has a maximum.",
+      "quantifiers": "The source definition applies to any graph on the fixed vertex set. Here it is evaluated at the complement, with every real feasible matrix eligible for the objective set.",
+      "scope_and_credit": "László Lovász introduced the ordinary theta parameter. Applying it to the complement is part of the conjecture stated by the four preprint authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the single vertex graph both sides equal one. The source example with one edge and an isolated vertex has strict inequality in the stated direction.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The inequality runs from the saturation parameter to the complement theta number and permits equality. A contrary example would require the saturation parameter to be strictly larger.",
+      "definitions": "The left side is the minimum feasible saturation trace for the original graph. The right side is the maximum feasible trace one entry sum for the complement.",
+      "dependencies": "Equations Fourteen and Six identify the operands. Corollary Seven gives equality for a special class. Equation Sixteen bounds saturation from below using the theta of the original graph.",
+      "hypotheses": "The graph ranges over all nonempty finite simple undirected graphs. The separate matrix constraints define the optima for each member of that domain.",
+      "nonvacuity": "For every permitted graph both feasible sets have witnesses and attain their extrema. The inequality compares genuine real values throughout the quantified domain.",
+      "quantifiers": "The words every such graph bind the positive vertex count and every graph of that size. The comparison concerns the two optimum values for each fixed graph.",
+      "scope_and_credit": "Page eight and item three on page seventeen state the same conjecture by the four authors. Item four concerns the orthonormal representation set and its hull. Cipriano is credited for computations indicating possible strictness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2f1ab8a5fac2c2f894f4e92c7ef44e67c29d5a2a483c4b5fcf9aabfd7e1c1ef",
+  "repository": "lean4human/L4H-20261211-073724-E0F2-SaturationParameterBoundedByComplementLovaszTheta",
+  "reviewer_operation": "site-review-sgxPazMG6-EwJNptXgDfUl532fF3VVlTOGczJFc6eIA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses cover the nonempty finite graph domain, the real saturation definition and its trace formulation, the ordinary theta program evaluated at the complement, and the universal upper bound. The fixed source expressly asks this bound in item three and states it on page eight. Item four separately asks about the representation set and its closed convex lower hull.",
+  "source_digest": "8b75110648a403724c8e9955ccd0dd83a13f73dab6ef65b198d5753da2f461b0",
+  "target_id": "proposition"
+}
